@@ -19,9 +19,12 @@ class Player():
                 },
             "ultraball": {
                 "pokeball_type": ultraball,
-                "amount": 1
+                "amount": 0
                 },
         }
+    
+    # def add_route_win(self, route: str):
+        
     
     def has_pokeballs(self) -> bool:
         for i in range(len(self.pokeballs)):
@@ -38,7 +41,7 @@ class Player():
             self.pc.append(pokemon)
             return f"{pokemon.name} ble sendt til din pc"
         
-    def get_remaining_pokemon(self, current_pokemon: Pokemon) -> list[object]:
+    def get_available_pokemon(self, current_pokemon: Pokemon = None) -> list[object]:
         remaining_pokemon = []
         for pokemon in self.team:
             if pokemon.is_fainted() == False and pokemon != current_pokemon:

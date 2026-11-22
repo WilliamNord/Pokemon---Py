@@ -1,7 +1,7 @@
 from inputs import ask_player_choice
 from player_class import Player
 from pokemon_maker import make_pokemon
-from battle import pokemon_battle
+from battle import pokemon_battle, Battle_Results
 from render import clear_screen
 from inputs import go_back_return
 import math
@@ -37,23 +37,12 @@ routes = {
 }
 
 def make_wild_pokemon(route: dict):
-    possible_pokemon = route["possible_pokemon"]
-    min_lvl = route["min_lvl"]
-    max_lvl = route["max_lvl"]
-    chance_list = []
-    for pokemon in possible_pokemon:
-        weight_number = int(math.trunc(pokemon[1]))
-        name = pokemon[0]
-        for i in range (weight_number):
-            chance_list.append(name)
+    names = [name for name, weight in route["possible_pokemon"]]
+    weights = [weight for name, weight in route["possible_pokemon"]]
     
-    random_level = random.randint(min_lvl, max_lvl)
-    random_index = random.randint(0, len(chance_list)-1)
-    pokemon_name = chance_list[random_index]
-    
-    pokemon = make_pokemon(pokemon_name = pokemon_name, level = random_level)
-    print(pokemon.name)
-    return pokemon
+    pokemon_name = random.choices(names, weights=weights, k=1)[0]
+    level = random.randint(route["min_lvl"], route["max_lvl"])
+    return make_pokemon(pokemon_name=pokemon_name, level=level)
 
 
 route_options = list(routes.keys())
@@ -61,16 +50,22 @@ route_options = list(routes.keys())
 def go_to_grass(player: Player):
     while True:
         clear_screen()
+        
         route = ask_player_choice(options=route_options, can_go_back=True, prompt="hvilken route?: ")
         if route.lower() == go_back_return:
             break
+        
         wild_pokemon = make_wild_pokemon(routes[route])
-        used_pokemon, exp_amout = pokemon_battle(player.team[0], wild_pokemon, player)
-        old_level, new_level = used_pokemon.gain_exp(exp_amout)
-        if old_level != new_level:
-            print(f"{used_pokemon.name} gikk fra lvl {old_level} -> {new_level}")
+        available_pokemon = player.get_available_pokemon()
+        if available_pokemon == []:
+            print(f"Du har ikke noen pokemon å kjempe, med.\nDra til pokecenter for å helbrede dine pokemon")
         else:
-            print(f"{used_pokemon.name} fikk {exp_amout} xp, og totalen er {used_pokemon.exp}")
+            your_pokemon = available_pokemon[0]
+        
+        result = pokemon_battle(your_pokemon, wild_pokemon, player)
+        if result in (Battle_Results["WON"], Battle_Results["CAUGHT"]):
+            player.add_
+        
     
 
 def go_to_pokecenter(player: Player):

@@ -253,6 +253,13 @@ Battle_options_functions = {
     "run away": run_away,
 }
 
+Battle_Results = {
+    "WON": "won",
+    "LOST": "lost",
+    "CAUGHT": "caught",
+    "RAN AWAY": "ran away"
+}
+
 Battle_options = list(Battle_options_functions.keys())
 
 def player_turn(your_pokemon, enemy_pokemon, player):
@@ -294,25 +301,25 @@ def handle_fainted_player_pokemon(your_pokemon: Pokemon, enemy_pokemon: Pokemon,
         return your_pokemon, True
 
     #ingen spiller eller ingen pokemon å bytte til => kampen er ferdig
-    if player is None or not player.get_remaining_pokemon(your_pokemon):
+    if player is None or not player.get_available_pokemon():
         return your_pokemon, False
 
     print(f"{your_pokemon.name} er fainted!")
     _, new_pokemon = switch_pokemon(your_pokemon, enemy_pokemon, player, False)
     return new_pokemon, True
 
-def pokemon_battle(your_pokemon: Pokemon, enemy_pokemon: Pokemon, player: Player = None) -> tuple[Pokemon, int]:
+
+def pokemon_battle(your_pokemon: Pokemon, enemy_pokemon: Pokemon, player: Player = None) -> str:
     """
-    Dette er funksjonen som simulerer kampen mellom to pokemon, en pokemon og et lag, (eller senere en lag mot et lag)
+    Dette er funksjonen som simulerer kampen mellom to pokemon
 
     Args:
         your_pokemon (Pokemon): Et Pokemon objekt
         enemy_pokemon (Pokemon): Et Pokemon objekt
+        player (player): Et Player obj
 
     Returns:
-        tuple [Pokemon, int]:
-        Pokemon: Returnerer hvilken pokemon som sist var i kampen
-        int: hvor mye exp som den fikk (exp kan være 0 i situasjoner hvor en pokemon løper vekk)
+        str: Resultatet av kampen.
     """
     print("\n")
     print(f"du er i en kamp med {enemy_pokemon.name}")
@@ -362,19 +369,23 @@ def pokemon_battle(your_pokemon: Pokemon, enemy_pokemon: Pokemon, player: Player
     
     if ran_away:
         print("Du kom deg unna")
-        return your_pokemon, 0
+        return Battle_Results["RAN AWAY"]
     
     if pokemon_caught:
         print(f"Du fanget {enemy_pokemon.name} :D")
         player.add_pokemon(enemy_pokemon)
         time.sleep(sleep_time)
-        return your_pokemon, 0
+        return Battle_Results["CAUGHT"]
         
     render_battle(your_pokemon, enemy_pokemon)
 
     if your_pokemon.is_fainted():
         print(f"Din {your_pokemon.name} tapte mot {enemy_pokemon.name} ")
+        return Battle_Results["LOST"]
     else:
         print(f"Hurray! Du vant mot {enemy_pokemon.name} med din {your_pokemon.name}")
+        exp_text = your_pokemon.gain_exp(enemy_pokemon.exp_yield())
+        print(exp_text)
+        return Battle_Results["WON"]
     
-    return (your_pokemon, enemy_pokemon.exp_yield())
+    # return (your_pokemon, enemy_pokemon.exp_yield())

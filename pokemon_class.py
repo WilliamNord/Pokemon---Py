@@ -64,19 +64,25 @@ class Pokemon:
             return 0
         return exp_for_level(self.growth_rate, self.level +1) - self.exp
     
-    def gain_exp(self, amount: int) -> tuple[int, int]:
+    def gain_exp(self, amount: int) -> str:
         """ 
         Denne funksjonen legger til en mengde exp til totalen som sjekker om pokemonen har nok til levele opp.
         Funksjonen returnerer det gamle og det nye levelet
         """
-        if self.level >= 100:
-            return []
+        # kanskje slette
+        # if self.level >= 100:
+        #     return ""
+
         self.exp += amount
         old_level = self.level
+        
         while self.level < 100 and self.exp >= exp_for_level(self.growth_rate, self.level +1):
             self.level_up()
-        new_level = self.level
-        return (old_level, new_level)
+
+        if self.level != old_level:
+            return f"{self.name} gikk fra lvl {old_level} -> {self.level}"
+        else:
+            return f"{self.name} fikk {amount} xp, og har totalt {self.exp} exp"
         
             
     #HP kalkuleres litt annerledes enn alle andre stats
