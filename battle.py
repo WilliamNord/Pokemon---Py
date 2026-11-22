@@ -135,7 +135,7 @@ def switch_pokemon(your_pokemon: Pokemon, enemy_pokemon: Pokemon, player: Player
     if player is None:
         return Choice_Results["POKEMON_SWITCHED"], None
     
-    available_pokemon = player.get_remaining_pokemon(current_pokemon=your_pokemon)
+    available_pokemon = player.get_available_pokemon(current_pokemon=your_pokemon)
     available_pokemon_options = [pokemon.name for pokemon in available_pokemon]
     
     #Spilleren har ikke flere pokemon som er i live. 
