@@ -9,6 +9,17 @@ from player_class import Player
 from move_class import Move
 from pokeball_class import Pokeball
 
+#POKEMON_ATTACKPATERNS
+def pick_random_move(pokemon: Pokemon):
+    return (random.randint(1, len(pokemon.moves)) - 1)
+
+def agressive(pokemon: Pokemon):
+    for move in pokemon.moves:
+        if move.power > 0:
+            return pokemon.moves.index(move)
+    else:
+        return pick_random_move(pokemon)
+    
 def rnd_dmg_range(floor: int, ceil: int) -> float:
     return random.randint(floor, ceil) / 100
 
@@ -39,9 +50,6 @@ def check_STAB(pokemon: Pokemon, move: Move) -> float:
         return 1.5
     else:
         return 1.0
-
-def pick_random_move(pokemon: Pokemon):
-    return (random.randint(1, len(pokemon.moves)) - 1)
     
 def calculate_attack(attacker: Pokemon, defender: Pokemon, used_move: Move) -> dict:
     """
@@ -342,7 +350,7 @@ def pokemon_battle(your_pokemon: Pokemon, enemy_pokemon: Pokemon, player: Player
             pokemon_caught = True
             break
                 
-        enemy_move = enemy_pokemon.moves[pick_random_move(enemy_pokemon)]  # midlertidig enemy AI
+        enemy_move = enemy_pokemon.moves[agressive(enemy_pokemon)]  # midlertidig enemy AI
 
         if result == Choice_Results["USED_MOVE"]:
             your_move = return_obj

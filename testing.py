@@ -7,6 +7,17 @@ from elements import *
 from inputs import *
 from battle import *
 
+# charizard = Pokemon("charizard", "fire", "None",100, 90, 70, 70, 50, 65, [flamethrower, scratch, gun])
+# bulbasaur = Pokemon("bulbasaur", "grass", "None", 45, 49, 49, 65, 65, 45, [Seed_Bomb, grass_knot, scratch])
+# venusaur = Pokemon("venusaur", "grass", "poison", 80, 82, 83, 100, 100, 80, [Solar_Beam, Razor_Leaf])
+# testmon = Pokemon("testmon", "test_element", "None", 1,1,1,1,1,1)
+
+# your_pokemon_name = ask_for_pokemon("Hvilken pokemon vil du ha?: ")
+# enemy_pokemon_name = ask_for_pokemon("Hvilken pokemon vil du slåss mot?: ")
+
+# your_pokemon = make_pokemon(your_pokemon_name)
+# enemy_pokemon = make_pokemon(enemy_pokemon_name)
+
 # print(charizard.calculate_stat("attack"))
 # print(charizard.calculate_stat("hp"))
 
