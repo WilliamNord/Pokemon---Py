@@ -203,3 +203,11 @@ for _ in range(20):
     time.sleep(0.1)
 
 print("\rDone!     ")
+
+
+
+string = f"pokemon/charizard"
+
+things = string.split("/")
+
+print(things[-1])

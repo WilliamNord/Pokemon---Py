@@ -10,7 +10,6 @@ POKEAPI_URL = "https://pokeapi.co/api/v2"
 @lru_cache(maxsize=128)
 def get_api_data(endpoint):
     clear_screen()
-    global index
     print(f"Henter {endpoint}")
     
     response = requests.get(
