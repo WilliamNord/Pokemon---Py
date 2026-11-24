@@ -3,11 +3,16 @@ import requests
 from pokemon_class import Pokemon
 from move_class import Move
 from functools import lru_cache
+from render import clear_screen
 
 POKEAPI_URL = "https://pokeapi.co/api/v2"
 
 @lru_cache(maxsize=128)
 def get_api_data(endpoint):
+    clear_screen()
+    global index
+    print(f"Henter {endpoint}")
+    
     response = requests.get(
         f"{POKEAPI_URL}/{endpoint}",
         timeout = 10

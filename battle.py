@@ -369,6 +369,7 @@ def pokemon_battle(your_pokemon: Pokemon, enemy_pokemon: Pokemon, player: Player
     
     if ran_away:
         print("Du kom deg unna")
+        time.sleep(sleep_time)
         return Battle_Results["RAN AWAY"]
     
     if pokemon_caught:
@@ -381,11 +382,13 @@ def pokemon_battle(your_pokemon: Pokemon, enemy_pokemon: Pokemon, player: Player
 
     if your_pokemon.is_fainted():
         print(f"Din {your_pokemon.name} tapte mot {enemy_pokemon.name} ")
+        time.sleep(sleep_time)
         return Battle_Results["LOST"]
     else:
         print(f"Hurray! Du vant mot {enemy_pokemon.name} med din {your_pokemon.name}")
         exp_text = your_pokemon.gain_exp(enemy_pokemon.exp_yield())
         print(exp_text)
+        time.sleep(sleep_time)
         return Battle_Results["WON"]
     
     # return (your_pokemon, enemy_pokemon.exp_yield())

@@ -2,8 +2,7 @@ from pokemon_maker import does_pokemon_exist
 from pokemon_class import Pokemon
 from move_class import Move
 import time
-
-sleep_value = 1.5
+from settings import sleep_time
 
 def ask_for_pokemon(prompt: str) -> str:
     """ 
@@ -38,11 +37,11 @@ def ask_player_move(your_pokemon: Pokemon) -> Move:
                 return your_pokemon.moves[player_choice - 1]
             else:
                 print("ERROR: du må velge et move du har")
-                time.sleep(sleep_value)
+                time.sleep(sleep_time)
 
         except ValueError:
             print("du må skrive et tall")
-            time.sleep(sleep_value)
+            time.sleep(sleep_time)
 
 go_back_return = "[go back]"
 
@@ -63,7 +62,7 @@ def ask_player_choice(options: list, can_go_back: bool = False, prompt: str = "h
 
     for x, name in enumerate(options):
         string = f"{(x + 1)}. {name} "
-        if extra_info != None:
+        if extra_info is not None and x < len(extra_info):
             string += (str(extra_info[x]))
         print(string)
     

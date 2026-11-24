@@ -22,16 +22,36 @@ class Player():
                 "amount": 0
                 },
         }
-    
-    # def add_route_win(self, route: str):
         
+        self.route_wins = {}
+    
+    def add_route_win(self, route_key: str):
+        #Hvis route_key ikke er i route_wins default til 0
+        #set route_wins[route_key] til den nye verdien
+        self.route_wins[route_key] = self.route_wins.get(route_key, 0) + 1
+    
+    def get_route_wins(self, route_key: str) -> int:
+        return self.route_wins.get(route_key, 0)
     
     def has_pokeballs(self) -> bool:
-        for i in range(len(self.pokeballs)):
-            if self.pokeballs[i]["amount"] > 0:
-                return True
-        else:
-            return False
+        # True hvis minst én av pokeballs har amout over 0
+        return any(info["amount"] > 0 for info in self.pokeballs.values)
+    
+    def use_pokeball(self, pokeball_type: str):
+        if self.pokeballs[pokeball_type]["amount"] > 0:
+            self.pokeballs[pokeball_type]["amount"] -= 1
+
+    def add_pokeballs(self, pokeball_type: str, amount: int):
+        if pokeball_type in self.pokeballs:
+            self.pokeballs[pokeball_type]["amount"] += amount
+    
+    def remove_pokeballs(self, pokeball_type: str, amount: int = 1):
+        if pokeball_type in self.pokeballs:
+            if self.pokeballs[pokeball_type]["amount"] >= amount:
+                self.pokeballs[pokeball_type]["amount"] -= amount
+            else:
+                self.pokeballs[pokeball_type]["amount"] = 0
+    
         
     def add_pokemon(self, pokemon: object) -> str:
         if len(self.team) < 6:
@@ -48,20 +68,6 @@ class Player():
                 remaining_pokemon.append(pokemon)
         return remaining_pokemon
     
-    def add_pokeballs(self, pokeball_type: str, amount: int):
-        if pokeball_type in self.pokeballs:
-            self.pokeballs[pokeball_type]["amount"] += amount
-    
-    def remove_pokeballs(self, pokeball_type: str, amount: int = 1):
-        if pokeball_type in self.pokeballs:
-            if self.pokeballs[pokeball_type]["amount"] >= amount:
-                self.pokeballs[pokeball_type]["amount"] -= amount
-            else:
-                self.pokeballs[pokeball_type]["amount"] = 0
-    
-    def use_pokeball(self, pokeball_type: str):
-        if self.pokeballs[pokeball_type]["amount"] >= 0:
-            self.pokeballs[pokeball_type]["amount"] -= 1
     
     def get_available_pokeballs(self) -> list[object]:
         pokeball_list = []

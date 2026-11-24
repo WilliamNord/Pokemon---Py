@@ -157,19 +157,38 @@ p = Player("johan")
 # pokeball_obj_list = p.get_available_pokeballs()
 # pokeball_name_list = [pokeball.pokeball_name for pokeball in pokeball_obj_list]
 
-tekst = "Hei hei"
+# tekst = "Hei hei"
 
-ny_text = tekst.split()
+# ny_text = tekst.split()
 
-for i in ny_text:
-    print(i)
-
-
-# ball_choice = ask_player_choice(pokeball_name_list, "Hvilken ball vil du bruke?: ")
+# for i in ny_text:
+#     print(i)
 
 
-ting = "yo yo yo"
+# # ball_choice = ask_player_choice(pokeball_name_list, "Hvilken ball vil du bruke?: ")
 
-ting += "bro"
 
-print(ting)
+# ting = "yo yo yo"
+
+# ting += "bro"
+
+# print(ting)
+
+# dictio = {}
+
+# dictio["brah"] = "yes"
+
+# print(dictio["brah"])
+
+# print([])
+
+
+import time
+
+frames = ["|", "/", "-", "\\"]
+for _ in range(20):
+  for frame in frames:
+    print(f"\rLoading {frame}", end="", flush=True)
+    time.sleep(0.1)
+
+print("\rDone!     ")
