@@ -194,20 +194,42 @@ p = Player("johan")
 # print([])
 
 
-import time
+# import time
 
-frames = ["|", "/", "-", "\\"]
-for _ in range(20):
-  for frame in frames:
-    print(f"\rLoading {frame}", end="", flush=True)
-    time.sleep(0.1)
+# frames = ["|", "/", "-", "\\"]
+# for _ in range(20):
+#   for frame in frames:
+#     print(f"\rLoading {frame}", end="", flush=True)
+#     time.sleep(0.1)
 
-print("\rDone!     ")
+# print("\rDone!     ")
 
 
 
-string = f"pokemon/charizard"
+# string = f"pokemon/charizard"
 
-things = string.split("/")
+# things = string.split("/")
 
-print(things[-1])
+# print(things[-1])
+
+species_data = get_api_data("/pokemon-species/charmander")
+
+evo_chain_url = species_data["evolution_chain"]["url"]
+
+print(evo_chain_url)
+
+evo_data = get_api_data(evo_chain_url)
+
+chain = evo_data["chain"]
+
+for evo_route in chain["evolves_to"]:
+    print(evo_route)
+    name = evo_route["species"]["name"]
+    evo_details = evo_route["evolution_details"]
+    if evo_details[0]["trigger"]["name"] == "level-up":
+        min_level = evo_details[0]["min_level"]
+        print(f"Dette kan evolve til {name} ved level-up på ")
+        
+    print(evo_details)
+    print("-------------------")
+    

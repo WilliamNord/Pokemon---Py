@@ -1,6 +1,6 @@
+import math
 from move_bank import struggle
 from growth_rates import exp_for_level
-import math
 
 #Klassen for pokemon objekter
 class Pokemon:
@@ -84,6 +84,25 @@ class Pokemon:
         else:
             return f"{self.name} fikk {amount} xp, og har totalt {self.exp} exp"
         
+    
+    # def evolve(self, evolution_name: str):
+    #     data = get_api_data(f"/pokemon{evolution_name}")
+
+    #     self.name = data["name"]
+        
+    #     self.element_1 = data["types"][0]["type"]["name"]
+        
+    #     if len(data["types"]) > 1:
+    #         self.element_2 = data["types"][1]["type"]["name"]
+    #     else:
+    #         self.element_2 = None
+        
+    #     self.hp = get_stat(data["stats"], "hp")
+    #     self.attack = get_stat(data["stats"], "attack")
+    #     self.defence = get_stat(data["stats"], "defense")
+    #     self.sp_attack = get_stat(data["stats"], "special-attack")
+    #     self.sp_defence = get_stat(data["stats"], "special-defense")
+    #     self.speed = get_stat(data["stats"], "speed")
             
     #HP kalkuleres litt annerledes enn alle andre stats
     def calculate_stat(self, stat_name: str):

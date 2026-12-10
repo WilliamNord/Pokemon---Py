@@ -9,7 +9,7 @@ import math
 import random
 import time
 
-player = Player("John pokemon")
+player = Player("John pokemontrainer")
 charizard = make_pokemon("charmander", level=5, move_names=["flamethrower"])
 player.add_pokemon(charizard)
 

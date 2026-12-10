@@ -8,12 +8,17 @@ from render import clear_screen
 POKEAPI_URL = "https://pokeapi.co/api/v2"
 
 @lru_cache(maxsize=128)
-def get_api_data(endpoint):
+def get_api_data(endpoint: str):
     clear_screen()
     print(f"Henter {endpoint}")
     
+    if endpoint.startswith("https://"):
+        url = endpoint
+    else:
+        url = f"{POKEAPI_URL}/{endpoint}"
+    
     response = requests.get(
-        f"{POKEAPI_URL}/{endpoint}",
+        url,
         timeout = 10
     )
 
@@ -58,6 +63,10 @@ def get_latest_version(data):
             return version
     
     return None
+
+def get_evolution_chain(pokemon: str):
+    evo_data = get_api_data("/evolution-chain/{pokemon}")
+    evolves_to = evo_data["chain"][evolves_to]
 
 def get_moves_available_for_lvl(data, level):
     """ 
@@ -162,11 +171,11 @@ def make_pokemon(pokemon_name: str, move_names: list[str]|None = None, level: in
     if len(move_names) < 4:
         level_up_moves, _ = get_moves_available_for_lvl(data, level)
 
-        for m_name, _ in reversed(level_up_moves):
+        for move_name, _ in reversed(level_up_moves):
             if len(move_names) >= 4:
                 break
-            if m_name not in move_names:
-                move_names.append(m_name)
+            if move_name not in move_names:
+                move_names.append(move_name)
 
     if not move_names:
         move_names = ["struggle"]
