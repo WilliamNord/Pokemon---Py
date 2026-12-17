@@ -43,7 +43,7 @@ class Pokemon:
         }
         
         #effort values
-        #økes via spilling
+        #økes via kamp med andre pokemon
         self.EVs = {
             "hp": 0,
             "attack": 0,
@@ -57,6 +57,11 @@ class Pokemon:
         self.hp = self.max_hp
 
     def exp_yield(self):
+        """Hvor mye exp som denne pokemonen gir når den er slått i en kamp
+
+        Returns:
+            exp_yield (int): Mengden exp gitt
+        """
         return int(self.base_exp * self.level / 7)
         
     def exp_for_next_level(self) -> int:
@@ -78,9 +83,10 @@ class Pokemon:
         
         while self.level < 100 and self.exp >= exp_for_level(self.growth_rate, self.level +1):
             self.level_up()
-
+        #levlet opp
         if self.level != old_level:
             return f"{self.name} gikk fra lvl {old_level} -> {self.level}"
+        #levet ikke opp, men fikk exp
         else:
             return f"{self.name} fikk {amount} xp, og har totalt {self.exp} exp"
         
@@ -106,11 +112,20 @@ class Pokemon:
             
     #HP kalkuleres litt annerledes enn alle andre stats
     def calculate_stat(self, stat_name: str):
+        """Kalkulerer verdien til en pokemons stat utifra base stats, EVs, og IVs
+
+        Args:
+            stat_name (str): Hvilken stat som skal kalkuleres
+
+        Returns:
+            stat (int): Verdien til stat-en
+        """
         base_stat = self.base_stats[stat_name]
         EVs = self.EVs[stat_name]
         IVs = self.IVs[stat_name]
         
         match stat_name:
+            #HP en den enste statten som har en unik funksjon
             case "hp":
                 return math.floor(((2 * base_stat + IVs + math.floor(EVs / 4)) * self.level) / 100) + self.level + 10
             case _:
@@ -128,12 +143,16 @@ class Pokemon:
         self.speed = self.calculate_stat("speed")
     
     def level_up(self):
+        """Håndterer leveling av en pokemon.
+        Når en pokemon levler opp, får den også oppgraderte stats.
+        """
         old_max_hp = self.max_hp
         self.level += 1
         self.calculate_all_stats()
         self.hp = int((self.hp / old_max_hp) * self.max_hp)
     
     def talk(self):
+        #Veldig tidelig funksjon, brukes ikke i programmet
         print(f"jeg er {self.name}")
         print(f"jeg har {self.defence} defence og {self.attack} attack")
         
@@ -142,16 +161,29 @@ class Pokemon:
             print(move.name)
     
     def take_damage(self, incoming_damage: int) -> None:
+        """Håndterer skade påført på en pokemon
+
+        Args:
+            incoming_damage (int): Hvor mye skade en pokemon tok
+        """
         self.hp -= int(incoming_damage)
         if self.hp <= 0:
             self.hp = 0
             self.fainted = True
     
     def revive_to_max(self):
+        """
+        En midlertidig funksjon for testing av gameloop
+        """
         self.fainted = False
         self.hp = self.max_hp
     
     def is_fainted(self):
+        """Returnerer true hvis en pokemon har mer enn 0 hp, og False hvis ikke
+
+        Returns:
+            Bool: Om pokemonen er fainted eller ikke
+        """
         if self.hp <= 0:
             self.fainted = True
             return True
