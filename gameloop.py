@@ -191,7 +191,8 @@ def go_to_grass(player: Player):
         #låste routes
         locked_routes = [key for key in routes if key not in unlocked_routes]
         
-        print(f"NESTE: {routes[locked_routes[0]]["route name"]}: {missing_requirements(locked_routes[0], player)}")
+        #viser bare neste route
+        print(f"NESTE: {routes[locked_routes[0]]['route name']}: {missing_requirements(locked_routes[0], player)}")
         print("")
         
         #Viser alle requirements for manglende routes
