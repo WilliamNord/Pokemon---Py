@@ -10,8 +10,8 @@ import random
 import time
 
 player = Player("John pokemontrainer")
-charizard = make_pokemon("charmander", level=5, move_names=["flamethrower"])
-player.add_pokemon(charizard)
+charmander = make_pokemon("charmeleon", level=37, move_names=["flamethrower"])
+player.add_pokemon(charmander)
 
 routes = {
     "route_1": {
@@ -199,6 +199,7 @@ def go_to_grass(player: Player):
         # for key in locked_routes:
         #     print(f"{routes[key]["route name"]}: {missing_requirements(key, player)}")
         
+        #Liste av alle wins du har på hver unlocked route
         info = [f"| Wins: {player.get_route_wins(route)}" for route in unlocked_routes]
         
         route = ask_player_choice(options=unlocked_routes, can_go_back=True, prompt="hvilken route?: ", extra_info=info)
@@ -208,7 +209,7 @@ def go_to_grass(player: Player):
         wild_pokemon = make_wild_pokemon(routes[route])
         available_pokemon = player.get_available_pokemon()
         if available_pokemon == []:
-            print(f"Du har ikke noen pokemon å kjempe, med.\nDra til pokecenter for å helbrede dine pokemon")
+            print(f"Du har ikke noen pokemon å kjempe med.\nDra til pokecenter for å helbrede dine pokemon")
             time.sleep(sleep_time * 2)
             break
         else:

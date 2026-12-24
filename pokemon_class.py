@@ -4,8 +4,10 @@ from growth_rates import exp_for_level
 
 #Klassen for pokemon objekter
 class Pokemon:
-    def __init__(self, name: str, element_1: str, element_2: str, hp: int, attack: int, defence: int, sp_attack: int, sp_defence: int, speed: int, growth_rate: int, base_exp: int, catch_rate: int , moves:list = None, level: int = 100, fainted = False):
+    def __init__(self, name: str, element_1: str, element_2: str, hp: int, attack: int, defence: int, sp_attack: int, sp_defence: int, speed: int, growth_rate: int, base_exp: int, catch_rate: int , moves:list = None, level: int = 100, fainted = False, species_name: str = None, evolution_url: str = None):
         self.name = name
+        self.species_name = species_name
+        self.evolution_url = evolution_url
         self.element_1 = element_1
         self.element_2 = element_2
         self.elements = [element_1, element_2]
@@ -90,25 +92,19 @@ class Pokemon:
         else:
             return f"{self.name} fikk {amount} xp, og har totalt {self.exp} exp"
         
-    
-    # def evolve(self, evolution_name: str):
-    #     data = get_api_data(f"/pokemon{evolution_name}")
-
-    #     self.name = data["name"]
+    def evolve(self, new_name, types, base_stats, base_exp):
+        missing_hp = self.max_hp - self.hp
         
-    #     self.element_1 = data["types"][0]["type"]["name"]
+        self.name = new_name
+        self.species_name = new_name
+        self.element_1, self.element_2 = types
+        self.elements = list(types)
+        self.base_stats = base_stats
+        self.base_exp = base_exp
+        self.calculate_all_stats()
         
-    #     if len(data["types"]) > 1:
-    #         self.element_2 = data["types"][1]["type"]["name"]
-    #     else:
-    #         self.element_2 = None
-        
-    #     self.hp = get_stat(data["stats"], "hp")
-    #     self.attack = get_stat(data["stats"], "attack")
-    #     self.defence = get_stat(data["stats"], "defense")
-    #     self.sp_attack = get_stat(data["stats"], "special-attack")
-    #     self.sp_defence = get_stat(data["stats"], "special-defense")
-    #     self.speed = get_stat(data["stats"], "speed")
+        if self.hp > 0:
+            self.hp = self.max_hp - missing_hp
             
     #HP kalkuleres litt annerledes enn alle andre stats
     def calculate_stat(self, stat_name: str):

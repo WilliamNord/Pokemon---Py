@@ -72,11 +72,6 @@ def get_latest_version(data: dict):
     
     return None
 
-def get_evolution_chain(pokemon: str):
-    #Midlertidig prøving på evolusjon
-    evo_data = get_api_data("/evolution-chain/{pokemon}")
-    evolves_to = evo_data["chain"][evolves_to]
-
 def get_moves_available_for_lvl(data, level: int):
     """ 
     Denne funksjonen returnerer alle moves som en pokemon kan lære, sortert i kategorier \n
@@ -190,6 +185,8 @@ def make_pokemon(pokemon_name: str, move_names: list[str]|None = None, level: in
     growth_rate = species_data["growth_rate"]["name"]
     base_exp = data["base_experience"] or 50 
     catch_rate = species_data["capture_rate"]
+    species_name = species_name
+    evolution_url = species_data["evolution_chain"]["url"]
     
     level = max(1, min(100, level))
 
@@ -233,6 +230,8 @@ def make_pokemon(pokemon_name: str, move_names: list[str]|None = None, level: in
         catch_rate = catch_rate,
         moves = moves,
         level = level,
+        species_name = species_name,
+        evolution_url = evolution_url,
     )
     
     

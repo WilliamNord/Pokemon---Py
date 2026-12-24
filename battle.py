@@ -8,6 +8,7 @@ from pokemon_class import Pokemon
 from player_class import Player
 from move_class import Move
 from pokeball_class import Pokeball
+from evolution import try_evolve
 
 #POKEMON_ATTACKPATERNS
 def pick_random_move(pokemon: Pokemon):
@@ -393,10 +394,11 @@ def pokemon_battle(your_pokemon: Pokemon, enemy_pokemon: Pokemon, player: Player
         time.sleep(sleep_time)
         return Battle_Results["LOST"]
     else:
-        print(f"Hurray! Du vant mot {enemy_pokemon.name} med din {your_pokemon.name}")
+        print(f"Du vant mot {enemy_pokemon.name} med din {your_pokemon.name}")
         exp_text = your_pokemon.gain_exp(enemy_pokemon.exp_yield())
         print(exp_text)
-        time.sleep(sleep_time)
+        try_evolve(your_pokemon)
+        time.sleep(sleep_time*2)
         return Battle_Results["WON"]
     
     # return (your_pokemon, enemy_pokemon.exp_yield())
