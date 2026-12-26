@@ -6,6 +6,7 @@ from move_class import Move
 from settings import sleep_time
 
 def clear_screen():
+    #Burde funke på både Mac og Windows
     os.system("cls" if os.name == "nt" else "clear")
 
 def get_hp_bar(pokemon: Pokemon, hp: int | None = None, bar_length: int=20):
@@ -18,6 +19,10 @@ def get_hp_bar(pokemon: Pokemon, hp: int | None = None, bar_length: int=20):
 
     return "|" + "█" * filled + "_" * empty + "|"
 
+def type_tag(element):
+    short_name = all_elements[element]["short_name"]
+    kode = all_elements[element]["color"]
+    return f"[\033[38;5;{kode}m{short_name}\033[0m]"
 
 def battle_text(results):
     if results == None:
@@ -54,27 +59,13 @@ def battle_text(results):
     return text_list
 
 def draw_hp_bars(your_pokemon: Pokemon, enemy_pokemon: Pokemon, your_hp, enemy_hp):
-    
-    your_elmt1 = all_elements[your_pokemon.element_1]["short_name"]
-    enemy_elmt1 = all_elements[enemy_pokemon.element_1]["short_name"]
-    try:
-        your_elmt2 = all_elements[your_pokemon.element_2]["short_name"]
-    except KeyError:
-        your_elmt2 = None
-    try:
-        enemy_elmt2 = all_elements[enemy_pokemon.element_2]["short_name"]
-    except KeyError:
-        enemy_elmt2 = None
+    your_elements = type_tag(your_pokemon.element_1)
+    if your_pokemon.element_2 in all_elements:
+        your_elements += type_tag(your_pokemon.element_2)
 
-    if your_elmt2 != None:
-        your_elements = f"[{your_elmt1}][{your_elmt2}]"
-    else:
-        your_elements = f"[{your_elmt1}]"
-    
-    if enemy_elmt2 != None:
-        enemy_elements = f"[{enemy_elmt1}][{enemy_elmt2}]"
-    else:
-        enemy_elements = f"[{enemy_elmt1}]"
+    enemy_elements = type_tag(enemy_pokemon.element_1)
+    if enemy_pokemon.element_2 in all_elements:
+        enemy_elements += type_tag(enemy_pokemon.element_2)
         
     
     print(f"Battle: {your_pokemon.name} vs {enemy_pokemon.name}")

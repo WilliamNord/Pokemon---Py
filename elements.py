@@ -4,13 +4,15 @@ all_elements = {
         "strong": [],
         "weak": ["rock", "steel"],
         "no_effect": ["ghost"],
-        "short_name": "NOR"
+        "short_name": "NOR",
+        "color": 144,
     },
     "fire": {
         "strong": ["grass", "ice", "bug", "steel"],
         "weak": ["ground", "water", "rock",],
         "no_effect": [],
         "short_name": "FIR",
+        "color": 202,
         },
     
     "water": {
@@ -18,34 +20,39 @@ all_elements = {
         "weak": ["grass", "electric"],
         "no_effect": [],
         "short_name": "WTR",
+        "color": 69,
     },
     
     "grass": {
         "strong": ["water", "rock", "ground",],
         "weak": ["grass", "fire", "bug", "flying", "poison", "dragon", "steel"],
         "no_effect": [],
-        "short_name": "GRS"
+        "short_name": "GRS",
+        "color": 40,
     },
     
     "electric": {
         "strong": ["water", "flying"],
         "weak": ["grass", "electric", "dragon"],
         "no_effect": ["ground"],
-        "short_name": "ELC"
+        "short_name": "ELC",
+        "color": 220,
     },
     
     "bug":{ 
         "strong": ["grass", "psychic", "dark"],
         "weak": ["fire", "flying", "poison", "fighting", "ghost", "steel", "fairy"],
         "no_effect": [],
-        "short_name": "BUG"
+        "short_name": "BUG",
+        "color": 148,
     },
     
     "flying":{ 
         "strong": ["grass", "bug", "fighting"],
         "weak": ["electric", "rock", "steel"],
         "no_effect": [],
-        "short_name": "FLY"
+        "short_name": "FLY",
+        "color": 147,
     },
     
     "rock":{ 
@@ -53,6 +60,7 @@ all_elements = {
         "weak": ["ground", "fighting", "steel"],
         "no_effect": [],
         "short_name": "RCK",
+        "color": 179,
     },
     
     "poison":{ 
@@ -60,68 +68,78 @@ all_elements = {
         "weak": ["rock", "poison", "ground", "ghost"],
         "no_effect": ["steel"],
         "short_name": "PSN",
+        "color": 133,
     },
     
     "ground":{ 
         "strong": ["fire", "electric", "rock", "poison", "steel"],
         "weak": ["grass", "bug"],
         "no_effect": ["flying"],
-        "short_name": "GND"
+        "short_name": "GND",
+        "color": 137,
     },
     
     "ice":{ 
         "strong": ["grass", "flying", "ground", "dragon"],
         "weak": ["fire", "water", "ice", "steel"],
         "no_effect": [],
-        "short_name": "ICE"
+        "short_name": "ICE",
+        "color": 116,
     },
     
     "fighting":{ 
         "strong": ["normal", "rock", "ice", "dark", "steel"],
         "weak": ["bug", "flying", "poison", "psychic", "fairy"],
         "no_effect": ["ghost"],
-        "short_name": "FGH"
+        "short_name": "FGH",
+        "color": 196,
     },
     
     "psychic":{ 
         "strong": ["poison", "fighting"],
         "weak": ["psychic", "steel"],
         "no_effect": ["dark"],
-        "short_name": "PSY"
+        "short_name": "PSY",
+        "color": 204,
     },
     
     "ghost":{ 
         "strong": ["psychic", "ghost"],
         "weak": ["dark"],
         "no_effect": ["normal"],
-        "short_name": "GHO"
+        "short_name": "GHO",
+        "color": 97,
     },
     "dragon":{ 
         "strong": ["dragon"],
         "weak": ["steel"],
         "no_effect": ["fairy"],
-        "short_name": "DRG"
+        "short_name": "DRG",
+        "color": 99,
     },
     
     "dark":{ 
         "strong": ["psychic", "ghost"],
         "weak": ["fighting", "dark", "fairy"],
         "no_effect": [],
-        "short_name": "DRK"
+        "short_name": "DRK",
+        "color": 239,
     },
     
     "steel":{ 
         "strong": ["rock", "ice", "fairy"],
         "weak": ["fire", "water", "electric", "steel"],
         "no_effect": [],
-        "short_name": "STL"
+        "short_name": "STL",
+        "color": 248,
     },
     
     "fairy":{ 
         "strong": ["fighting", "dragon", "dark"],
         "weak": ["fire", "poison", "steel"],
         "no_effect": [],
-        "short_name": "FRY"
+        "short_name": "FRY",
+        "color": 212,
     },
     
 }
