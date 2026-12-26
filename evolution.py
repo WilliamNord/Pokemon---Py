@@ -1,7 +1,9 @@
 import random
 import requests
+import time
 from pokemon_maker import get_api_data, get_stat
 from pokemon_class import Pokemon
+from render import clear_screen, sleep_time
 
 
 def is_level_only(details):
@@ -55,6 +57,8 @@ def find_next_evolution(pokemon: Pokemon):
                 options.append(child["species"]["name"])
                 break
     
+    #Noen pokemon har flere greiner de kan utlvikle seg til.
+    #Jeg har ikke implementert nok til å faktisk kunne la spilleren velge hvilken de vil ha, så jeg velger en tilfeldig en
     if options:
         return random.choice(options)
     else:
@@ -90,11 +94,39 @@ def try_evolve(pokemon: Pokemon):
     
     
     old_name = pokemon.name
-    pokemon.evolve(new_name, types, base_stats, data["base_experience"] or 50)
     
-    print(f"{old_name} har utviklet seg til {new_name}")
+    
+    clear_screen()
+    print(f"{old_name} er kan utvilke seg til {new_name}\n")
+    time.sleep(sleep_time)
+    answer = False
+    while answer == False:
+        answer == True
+        answer = input(f"har du lyst til å utvikle {old_name} til {new_name}? Y/N: ")
+        clear_screen()
+        if answer.strip().lower() == "y":
+            pokemon.evolve(new_name, types, base_stats, data["base_experience"] or 50)
+            print(f"{old_name} har utviklet seg til {new_name}")
+            time.sleep(sleep_time)
+        elif answer.strip().lower() == "n":
+            print(f"{old_name} har ikke utviklet seg")
+            time.sleep(sleep_time)
+        else:
+            answer == False
+            print(f"Du må skrive enten Y eller N")
+            time.sleep(sleep_time / 2)
+            
+    
+    
         
-        
+    #Jeg må legge til at spilleren kan velge om de har lyst til å utvikle pokemonen sin eller ikke. 
+
+
+# def ask_for_evolution():
+#     clear_screen()
+#     print(f"{old_name} har utviklet seg til {new_name}")
+    
+
 
 # tre = {"species": {"name": "a"}, "evolves_to": [
 #     {"species": {"name": "b"}, "evolves_to": []},
